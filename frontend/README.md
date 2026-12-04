@@ -78,7 +78,7 @@ El encabezado y el pie usan el archivo blanco `public/images/logos/Logo_Blanco.p
 
 ### Directorio de marcas
 
-`/es/marcas` y `/en/marcas` comparten las tarjetas del Home. El directorio combina la búsqueda con categorías, torre, piso y orden. La paginación muestra hasta 12 resultados y el parámetro `marca` permite abrir el detalle desde un enlace del Home.
+`/es/marcas` y `/en/marcas` comparten las tarjetas del Home. El directorio combina la búsqueda con categorías, torre, piso y orden. La cuadrícula muestra hasta 12 marcas por página y el panel lateral muestra hasta 18 categorías en escritorio o 9 en móvil y tablet y el parámetro `marca` permite abrir el detalle desde un enlace del Home.
 
 La portada y la promoción tienen sus imágenes en `public/images/bannerhero/` y `public/images/bannerbrands/`, respectivamente. Las fotos y logos de cada marca usan las rutas definidas en `src/mocks/brandsMocks.js` o las que devuelve la API. Si falta una foto, la tarjeta conserva su información con un icono de tienda.
 
@@ -87,3 +87,5 @@ En `/admin`, elige **Banner principal de Marcas** para guardar archivos en `publ
 La ruta de lectura de `bannerbrands` y `bannerhero` permite que los archivos recién subidos se vean de inmediato en la web publicada, incluso si se añadieron después de iniciar Next.js.
 
 El mini banner pasa a la siguiente imagen según `ROTATION_INTERVAL` en `PromoBanner.jsx`, incluso después de elegir una mediante un indicador. Los cambios al código requieren compilar y reiniciar el servicio publicado. Las líneas inferiores muestran todos los banners disponibles y permiten elegir uno. Tras subir una imagen desde **Mini banners de Marcas**, recarga el directorio para verla en el carrusel.
+
+En el directorio, pulsar una tarjeta abre la ficha de la marca. **Ver ubicación** y **Ver en el mapa** llevan a la página de mapa con la marca en la consulta. Allí se muestra el mapa general del centro comercial junto a la torre, el piso y el local de la marca.

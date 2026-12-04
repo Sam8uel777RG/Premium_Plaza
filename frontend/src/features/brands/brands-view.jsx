@@ -8,7 +8,7 @@ import BrandCard from "@/features/home/components/BrandCard";
 import BrandModal from "./components/brand-modal";
 import PromoBanner from "./components/PromoBanner";
 
-// El directorio muestra hasta doce tarjetas por página.
+// La cuadrícula de resultados muestra hasta doce marcas por página.
 const PAGE_SIZE = 12;
 const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -83,7 +83,7 @@ export default function BrandsView({ data, t, tBrands, locale, initialQuery = ""
         </section>
       </div>
 
-      <BrandModal brand={active} onClose={() => setActive(null)} t={t} />
+      <BrandModal brand={active} onClose={() => setActive(null)} t={t} locale={locale} />
     </>
   );
 }
