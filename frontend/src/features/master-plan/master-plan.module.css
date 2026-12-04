@@ -1,0 +1,173 @@
+.heading {
+  font-family: "Oswald Variable", "Arial Narrow", sans-serif;
+}
+
+.brush {
+  /* El borde irregular da forma al subrayado sin cubrir el texto. */
+  clip-path: polygon(0 46%, 15% 29%, 52% 14%, 100% 2%, 91% 43%, 99% 62%, 62% 71%, 19% 99%, 4% 73%);
+}
+
+.track {
+  --axis: 1rem;
+  --node-offset: 2rem;
+  --node-size: 2rem;
+  position: relative;
+  isolation: isolate;
+}
+
+/* El trazo de fondo y el progreso comparten el centro del primer y último nodo. */
+.track::before,
+.track::after {
+  content: "";
+  position: absolute;
+  top: var(--plan-line-top, 4rem);
+  left: var(--axis);
+  width: 3px;
+  height: var(--plan-line-length, calc(100% - 9rem));
+  transform-origin: top;
+  translate: -50% 0;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.track::before {
+  background: #b8c2c5;
+}
+
+.track::after {
+  background: linear-gradient(#3f6174 55%, #b87828);
+  transform: scaleY(var(--plan-progress, 1));
+}
+
+.stage + .stage {
+  margin-top: 3.5rem;
+}
+
+.stageTitle {
+  position: relative;
+  width: fit-content;
+  margin: 0 0 1.5rem 2.7rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.75rem;
+  background: #354b5c;
+  color: #f5ebd3;
+}
+
+.projects {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.item {
+  --entry-offset: 0.6rem;
+  position: relative;
+  min-width: 0;
+  padding-left: 2.7rem;
+}
+
+.node {
+  position: absolute;
+  top: var(--node-offset);
+  left: var(--axis);
+  display: grid;
+  width: var(--node-size);
+  height: var(--node-size);
+  place-items: center;
+  translate: -50% -50%;
+  border: 2px solid #536d7c;
+  outline: 3px solid transparent;
+  outline-offset: 1px;
+  border-radius: 50%;
+  background: #f5f3ec;
+  color: white;
+}
+
+.item[data-status="available"] .node {
+  background: #456878;
+}
+
+.item[data-reached="true"] .node {
+  outline-color: #e5ad62;
+  outline-offset: 2px;
+}
+
+.item::before {
+  content: "";
+  position: absolute;
+  top: var(--node-offset);
+  left: calc(var(--axis) + var(--node-size) / 2);
+  width: calc(2.7rem - var(--axis) - var(--node-size) / 2);
+  height: 1px;
+  background: #788e99;
+}
+
+.card {
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .track {
+    --axis: 50%;
+    --node-offset: 3rem;
+  }
+
+  .stageTitle {
+    margin: 0 auto 2rem;
+  }
+
+  .stage + .stage {
+    margin-top: 4rem;
+  }
+
+  .projects {
+    gap: 1.75rem;
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1fr);
+    padding-inline: 0;
+  }
+
+  .item[data-side="left"] {
+    --entry-offset: -1.15rem;
+  }
+
+  .item[data-side="right"] {
+    --entry-offset: 1.15rem;
+  }
+
+  .item::before {
+    left: calc(50% + var(--node-size) / 2);
+    width: calc(2.75rem - var(--node-size) / 2);
+  }
+
+  .item[data-side="left"]::before {
+    left: calc(50% - 2.75rem);
+  }
+
+  .item[data-side="left"] .card {
+    grid-column: 1;
+  }
+
+  .item[data-side="right"] .card {
+    grid-column: 3;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* El contenido permanece tenue antes de la llegada del extremo de la línea. */
+  .card {
+    opacity: calc(0.28 + var(--plan-reveal, 1) * 0.72);
+    translate: calc((1 - var(--plan-reveal, 1)) * var(--entry-offset)) 0;
+  }
+
+  .node {
+    transition: outline-color 180ms ease, outline-offset 180ms ease, scale 180ms ease;
+  }
+
+  .item[data-reached="true"] .node {
+    scale: 1.06;
+  }
+}

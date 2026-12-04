@@ -165,9 +165,8 @@ body { background: #fff; color: #000; font-family: var(--font-sans); }
   }
 }
 
-/* Solo el panel de Categorías conserva el cambio instantáneo en escritorio. */
-@media (min-width: 64rem) {
-  .category-filter-panel {
-    transition: none;
-  }
-}
+/* Barra de desplazamiento horizontal del diseño (pista gris + pulgar blanco con borde) */
+.track-scroll { overflow-x: auto; scrollbar-width: auto; scrollbar-color: #fff #d9d9d9; }
+.track-scroll::-webkit-scrollbar { height: 14px; }
+.track-scroll::-webkit-scrollbar-track { background: #d9d9d9; }
+.track-scroll::-webkit-scrollbar-thumb { background: #fff; border: 1.5px solid #000; border-radius: 9999px; }

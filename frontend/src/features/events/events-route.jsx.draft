@@ -1,0 +1,39 @@
+import { notFound } from "next/navigation";
+import { getDictionary } from "@/locales";
+import { getHomeData } from "@/services/home";
+import { getBrandsData } from "@/services/brands";
+import HomeView from "@/features/home/HomeView";
+import BrandsView from "@/features/brands/BrandsView";
+import { getEventsData } from "@/services/events";
+import EventsView from "@/features/events/EventsView";
+
+export default async function Page({ params, searchParams }) {
+  const { locale, slug = [] } = await params;
+  const sp = await searchParams;
+  const t = getDictionary(locale);
+  const route = slug.join("/");
+
+  // Registro de rutas. Cada módulo nuevo (servicios, eventos, ...) se agrega aquí.
+  if (route === "") {
+    return <HomeView data={await getHomeData()} t={t} locale={locale} />;
+  }
+  if (route === "marcas") {
+    return (
+      <BrandsView
+        data={await getBrandsData()}
+        t={t.brandsPage}
+        tBrands={t.brands}
+        locale={locale}
+        initialQuery={typeof sp?.q === "string" ? sp.q : ""}
+        initialBrandId={typeof sp?.marca === "string" ? sp.marca : null}
+      />
+    );
+  }
+  if (route === "eventos") {
+    // Fecha de hoy en Colombia. Se puede forzar el mes con ?mes=2026-11
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date());
+    const mes = typeof sp?.mes === "string" && /^\d{4}-\d{2}$/.test(sp.mes) ? sp.mes : today.slice(0, 7);
+    return <EventsView data={await getEventsData()} t={t.eventsPage} locale={locale} today={today} initialMonth={mes} />;
+  }
+  notFound();
+}

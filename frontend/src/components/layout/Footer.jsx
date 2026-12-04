@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HomeNavLink from "./home-nav-link";
 import { Phone, FileText, ArrowRight } from "lucide-react";
 import { NAV_ITEMS } from "@/constants/Site";
 import { localePath } from "@/utils/Locale";
@@ -34,9 +35,10 @@ export default function Footer({ locale, t, contact, logo }) {
           <nav aria-label={f.explore} className="lg:pt-8">
             <Heading>{f.explore}</Heading>
             <ul className="grid gap-1.5 text-[13px] leading-[19px] text-[#f1f1f1]">
-              {NAV_ITEMS.filter((item) => item.key !== "sostenibilidad").map((item) => (
-                <li key={item.key}><Link href={localePath(locale, item.href)} className="hover:underline">{t.nav[item.key]}</Link></li>
-              ))}
+              {NAV_ITEMS.filter((item) => item.key !== "sostenibilidad").map((item) => {
+                const NavLink = item.href === "" ? HomeNavLink : Link;
+                return <li key={item.key}><NavLink href={localePath(locale, item.href)} className="hover:underline">{t.nav[item.key]}</NavLink></li>;
+              })}
             </ul>
           </nav>
 

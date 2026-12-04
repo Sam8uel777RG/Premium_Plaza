@@ -1,10 +1,11 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import HomeNavLink from "./home-nav-link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Clock, Search, Menu, X } from "lucide-react";
-import { NAV_ITEMS, LOCALES } from "@/constants/Site";
+import { NAV_ITEMS, LOCALES, MALL_MAP_URL } from "@/constants/Site";
 import { localePath } from "@/utils/Locale";
 
 /** Encabezado interactivo con navegación, acceso al buscador y selector de idioma. */
@@ -24,17 +25,24 @@ export default function Header({ locale, t, location, logo }) {
 
   // Usa la sección de la URL para marcar el enlace activo.
   const isActive = (href) => (href === "" ? !rest : rest.startsWith(href));
-  const navLink = (item, cls) => (
-    <Link
-      key={item.key}
-      href={localePath(locale, item.href)}
-      onClick={() => setOpen(false)}
-      aria-current={isActive(item.href) ? "page" : undefined}
-      className={`${cls} ${isActive(item.href) ? "text-accent" : "text-white hover:text-accent"} transition-colors`}
-    >
-      {t.nav[item.key]}
-    </Link>
-  );
+  const navLink = (item, cls) => {
+    // El enlace del menú abre el directorio interactivo externo.
+    const isMap = item.key === "mapa";
+    const href = isMap ? MALL_MAP_URL : localePath(locale, item.href);
+    const active = !isMap && isActive(item.href);
+    const NavLink = item.href === "" ? HomeNavLink : Link;
+    return (
+      <NavLink
+        key={item.key}
+        href={href}
+        onClick={() => setOpen(false)}
+        aria-current={active ? "page" : undefined}
+        className={`${cls} ${active ? "text-accent" : "text-white hover:text-accent"} transition-colors`}
+      >
+        {t.nav[item.key]}
+      </NavLink>
+    );
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-ink text-white">
@@ -69,9 +77,10 @@ export default function Header({ locale, t, location, logo }) {
             transparencia alrededor, por lo que se centra dentro de una caja de 64 px. */}
         <div className="relative h-16 w-[104px] overflow-hidden">
           {logo && (
-            <Link href={localePath(locale)} aria-label={t.nav.inicio} className="absolute inset-0">
+            // El logo inicia una carga nueva aunque ya estemos en el Home.
+            <a href={localePath(locale)} aria-label="Premium Plaza" className="absolute inset-0">
               <Image src={logo} alt="Premium Plaza" width={92} height={92} preload className="absolute -top-[14px] left-1/2 -translate-x-1/2" />
-            </Link>
+            </a>
           )}
         </div>
 

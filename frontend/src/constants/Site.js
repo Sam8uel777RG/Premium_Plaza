@@ -1,3 +1,6 @@
+// Directorio interactivo de ubicaciones para el encabezado y Servicios.
+export const MALL_MAP_URL = "https://ccpremiumplaza.qr.mapvx.com/en";
+
 // Idiomas admitidos por las rutas y valor de respaldo al construir enlaces.
 export const LOCALES = ["es", "en"];
 export const DEFAULT_LOCALE = "es";

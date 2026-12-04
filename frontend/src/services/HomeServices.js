@@ -1,20 +1,7 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { cache } from "react";
 import { homeMock } from "@/mocks/home";
 import { request } from "./api";
-
-/** Comprueba los archivos de public y devuelve null cuando falta la imagen local. */
-/**
- * @param {string|undefined|null} source Ruta local desde / o URL externa.
- * @returns {string|null} La fuente recibida si puede usarse, o null si está vacía o el archivo local no existe.
- * La comprobación del sistema de archivos solo se aplica a las rutas locales de public.
- */
-export function availableImage(source) {
-  if (!source) return null;
-  if (!source.startsWith("/") || source.startsWith("//")) return source;
-  return existsSync(join(process.cwd(), "public", source)) ? source : null;
-}
+import { availableImage } from "./public-images";
 
 /** Comparte la carga entre el layout y la página durante el render y prepara los recursos disponibles. */
 /**
@@ -25,6 +12,8 @@ export const getHomeData = cache(async () => {
   const data = await request("/home", homeMock);
   const withImage = (item) => ({ ...item, image: availableImage(item.image) });
 
+  const popup = data.popup ? withImage(data.popup) : null;
+
   return {
     ...data,
     // El encabezado y el pie comparten el logo blanco sobre fondo oscuro.
@@ -34,6 +23,6 @@ export const getHomeData = cache(async () => {
     featuredBrands: data.featuredBrands.map(withImage),
     services: data.services.map(withImage),
     featuredEvents: data.featuredEvents.map(withImage),
-    popup: data.popup && availableImage(data.popup.image) ? data.popup : null,
+    popup: popup?.image ? popup : null,
   };
 });
