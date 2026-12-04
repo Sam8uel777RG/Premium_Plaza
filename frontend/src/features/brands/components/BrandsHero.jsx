@@ -9,10 +9,14 @@ export default function BrandsHero({ image, query, onQuery, t }) {
       {image && <Image src={image} alt="" fill preload sizes="100vw" className="-z-20 object-cover object-right" />}
       <div className="mx-auto flex min-h-[300px] max-w-[1440px] items-center px-5 py-12 lg:min-h-[430px] lg:px-10">
         <div className="w-full text-center lg:w-[54%]">
-          <h1 className="text-[clamp(2rem,4.4vw,4rem)] font-extrabold leading-tight">
-            {t.heroTitle[0]} <span className="text-accent">{t.heroTitle[1]}</span>
-          </h1>
-          <p className="mx-auto mt-3 max-w-xl text-base lg:text-xl">{t.heroSub}</p>
+          {/* El fondo local mejora el contraste en pantallas estrechas y deja visible la imagen alrededor. */}
+          <div className="mx-auto max-lg:max-w-xl max-lg:rounded-2xl max-lg:bg-[#303030]/75 max-lg:px-4 max-lg:py-3">
+            {/* La fuente se adapta al ancho móvil para mantener el título en una sola línea. */}
+            <h1 className="text-[clamp(1.25rem,6.5vw,2rem)] font-extrabold leading-tight whitespace-nowrap lg:text-[clamp(2rem,4.4vw,4rem)]">
+              {t.heroTitle[0]} <span className="text-accent">{t.heroTitle[1]}</span>
+            </h1>
+            <p className="mx-auto mt-3 max-w-xl text-base lg:text-xl">{t.heroSub}</p>
+          </div>
           <form role="search" onSubmit={(event) => {
             event.preventDefault();
             document.getElementById("resultados")?.scrollIntoView();

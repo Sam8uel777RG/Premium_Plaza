@@ -68,8 +68,8 @@ body { background: #fff; color: #000; font-family: var(--font-sans); }
   padding-inline-end: var(--services-gap);
 }
 
-/* Solo en escritorio, las tarjetas se superponen y se difuminan al cruzar
-   los bordes. Cada posición consume 4 s de los 48 s de una vuelta. */
+/* En escritorio, el componente calcula en qué punto del borde está cada
+   tarjeta. La escala y la opacidad usan ese progreso, no un temporizador aparte. */
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   .services-carousel {
     mask-image: linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent);
@@ -79,33 +79,17 @@ body { background: #fff; color: #000; font-family: var(--font-sans); }
     isolation: isolate;
   }
 
-  .services-carousel-card {
-    animation: services-card-exit 48s linear infinite;
-    animation-delay: calc(var(--service-slot) * 4s);
+  .services-carousel:not(:focus-visible, :has(a:focus-visible)) .services-carousel-card[data-edge="exit"] {
+    transform: translateX(calc(41% * var(--service-edge-progress))) scale(calc(1 - 0.23 * var(--service-edge-progress)));
+    opacity: calc(1 - var(--service-edge-progress));
+    z-index: -1;
   }
 
-  @supports (animation-delay: calc(1s * (1px / 1px))) {
-    .services-carousel-card {
-      --services-visible-steps: calc(100cqw / (var(--services-card-width) + var(--services-gap)));
-      animation-name: services-card-exit, services-card-enter;
-      animation-delay: calc(var(--service-slot) * 4s), calc((var(--service-slot) - var(--services-visible-steps)) * 4s);
-    }
+  .services-carousel:not(:focus-visible, :has(a:focus-visible)) .services-carousel-card[data-edge="enter"] {
+    transform: translateX(calc(-41% * (1 - var(--service-edge-progress)))) scale(calc(0.77 + 0.23 * var(--service-edge-progress)));
+    opacity: var(--service-edge-progress);
+    z-index: -1;
   }
-}
-
-@keyframes services-card-exit {
-  0% { transform: translateX(0) scale(1); opacity: 1; }
-  3.5% { opacity: 0.8; }
-  6%, 12% { transform: translateX(41%) scale(0.77); opacity: 0; }
-  /* Recupera la visibilidad fuera del riel antes de la vuelta siguiente. */
-  12.01%, 100% { transform: translateX(0) scale(1); opacity: 1; }
-}
-
-@keyframes services-card-enter {
-  0% { translate: -41%; scale: 0.77; filter: opacity(0); z-index: -1; }
-  3.5% { filter: opacity(0.8); }
-  5.99% { z-index: -1; }
-  6%, 100% { translate: 0; scale: 1; filter: opacity(1); z-index: auto; }
 }
 
 /* El foco y la preferencia de movimiento reducido permiten recorrer la lista
@@ -115,8 +99,7 @@ body { background: #fff; color: #000; font-family: var(--font-sans); }
   mask-image: none;
 }
 
-.services-carousel:is(:focus-visible, :has(a:focus-visible)) .services-carousel-track,
-.services-carousel:is(:focus-visible, :has(a:focus-visible)) .services-carousel-card {
+.services-carousel:is(:focus-visible, :has(a:focus-visible)) .services-carousel-track {
   animation: none;
 }
 
@@ -179,5 +162,12 @@ body { background: #fff; color: #000; font-family: var(--font-sans); }
 @media (prefers-reduced-motion: no-preference) {
   .brand-filter-panel {
     transition: grid-template-rows 220ms ease, opacity 220ms ease, translate 220ms ease;
+  }
+}
+
+/* Solo el panel de Categorías conserva el cambio instantáneo en escritorio. */
+@media (min-width: 64rem) {
+  .category-filter-panel {
+    transition: none;
   }
 }
