@@ -1,0 +1,29 @@
+# Dependencies and caches
+node_modules/
+.npm/
+.pnpm-store/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# Build and test outputs
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Environment and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and local files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

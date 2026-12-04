@@ -1,0 +1,183 @@
+/* Hoja global del Home. Carga Tailwind y define los tokens que usan los componentes. */
+@import "tailwindcss";
+
+/* Tokens de diseño centralizados */
+/*
+ * Los tokens se exponen como utilidades de Tailwind. Las variables de radio y sombra se comparten entre tarjetas, banners y diálogos.
+ * La familia Montserrat se registra en el layout mediante Fontsource. Los estilos del body aplican la familia y los colores base.
+ */
+@theme {
+  --color-ink: #191919;
+  --color-brand-blue: #004d77;
+  --color-brand-purple: #412063;
+  --color-muted: #999999;
+  --color-slate-blue: #829caa;
+  --color-accent: #fa8f03;
+  --color-surface: #eef3f6;
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 14px;
+  --radius-hero: 28px;
+  --shadow-card: 0 6px 18px rgb(0 0 0 / 0.14);
+  --shadow-card-hover: 0 12px 28px rgb(0 0 0 / 0.22);
+}
+
+/* El desplazamiento suave se desactiva cuando el usuario pide reducir el movimiento. */
+html { scroll-behavior: smooth; }
+body { background: #fff; color: #000; font-family: var(--font-sans); }
+
+/* El popup entra con un cambio de escala y opacidad. La consulta de movimiento reducido al final de la hoja desactiva esta animación. */
+@keyframes pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+.animate-pop-in { animation: pop-in .25s ease-out; }
+
+/* Oculta la barra visual de los carruseles y conserva el desplazamiento. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-pop-in { animation: none; }
+}
+/* Carrusel de servicios con dos series del mismo ancho, incluida la separación
+   final de cada una. Tras recorrer el 50 % del riel, la segunda serie ocupa
+   exactamente la posición inicial y permite repetir la animación sin salto. */
+.services-carousel {
+  --services-card-width: min(82vw, 21rem);
+  --services-gap: 1rem;
+  container-type: inline-size;
+  overflow: hidden;
+  padding-block: 0.5rem 1rem; /* Deja espacio para la elevación y la sombra de las tarjetas. */
+}
+
+@media (min-width: 48rem) {
+  .services-carousel {
+    --services-card-width: clamp(18rem, 29vw, 24rem);
+  }
+}
+
+.services-carousel-track {
+  display: flex;
+  width: max-content;
+  /* En móvil y tablet solo se mueve el riel completo. */
+  animation: services-loop 48s linear infinite;
+}
+
+.services-carousel-series {
+  display: flex;
+  flex: none;
+  gap: var(--services-gap);
+  padding-inline-end: var(--services-gap);
+}
+
+/* Solo en escritorio, las tarjetas se superponen y se difuminan al cruzar
+   los bordes. Cada posición consume 4 s de los 48 s de una vuelta. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .services-carousel {
+    mask-image: linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent);
+  }
+
+  .services-carousel-track {
+    isolation: isolate;
+  }
+
+  .services-carousel-card {
+    animation: services-card-exit 48s linear infinite;
+    animation-delay: calc(var(--service-slot) * 4s);
+  }
+
+  @supports (animation-delay: calc(1s * (1px / 1px))) {
+    .services-carousel-card {
+      --services-visible-steps: calc(100cqw / (var(--services-card-width) + var(--services-gap)));
+      animation-name: services-card-exit, services-card-enter;
+      animation-delay: calc(var(--service-slot) * 4s), calc((var(--service-slot) - var(--services-visible-steps)) * 4s);
+    }
+  }
+}
+
+@keyframes services-card-exit {
+  0% { transform: translateX(0) scale(1); opacity: 1; }
+  3.5% { opacity: 0.8; }
+  6%, 12% { transform: translateX(41%) scale(0.77); opacity: 0; }
+  /* Recupera la visibilidad fuera del riel antes de la vuelta siguiente. */
+  12.01%, 100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes services-card-enter {
+  0% { translate: -41%; scale: 0.77; filter: opacity(0); z-index: -1; }
+  3.5% { filter: opacity(0.8); }
+  5.99% { z-index: -1; }
+  6%, 100% { translate: 0; scale: 1; filter: opacity(1); z-index: auto; }
+}
+
+/* El foco y la preferencia de movimiento reducido permiten recorrer la lista
+   original con desplazamiento manual, incluso cuando se navega con teclado. */
+.services-carousel:is(:focus-visible, :has(a:focus-visible)) {
+  overflow-x: auto;
+  mask-image: none;
+}
+
+.services-carousel:is(:focus-visible, :has(a:focus-visible)) .services-carousel-track,
+.services-carousel:is(:focus-visible, :has(a:focus-visible)) .services-carousel-card {
+  animation: none;
+}
+
+.services-carousel:is(:focus-visible, :has(a:focus-visible)) .services-carousel-series[aria-hidden="true"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-carousel {
+    overflow-x: auto;
+  }
+
+  .services-carousel-track {
+    animation: none;
+  }
+
+  .services-carousel-series[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@keyframes services-loop {
+  to { transform: translateX(-50%); }
+}
+
+/* El salto usa translate para convivir con el desplazamiento del riel y el
+   cambio de ancho de la tarjeta destacada. Se ejecuta una vez por hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .event-card:not([inert]):hover {
+    animation: event-card-hop 360ms ease-out;
+  }
+}
+
+@keyframes event-card-hop {
+  0%, 100% { translate: 0 0; }
+  40% { translate: 0 -10px; }
+  72% { translate: 0 -3px; }
+}
+
+/* El pie usa el mismo fondo institucional que el encabezado. Separa su
+   cuadrícula de escritorio en cuatro columnas de una sola fila. El centrado de marca se limita a móvil y tablet. */
+
+/* El panel permanece montado. Al cambiar su estado, las transiciones parten
+   de la altura y posición actuales, incluso con clics rápidos. */
+.brand-filter-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  translate: 0 -0.625rem;
+  pointer-events: none;
+}
+
+.brand-filter[data-open="true"] > .brand-filter-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-filter-panel {
+    transition: grid-template-rows 220ms ease, opacity 220ms ease, translate 220ms ease;
+  }
+}

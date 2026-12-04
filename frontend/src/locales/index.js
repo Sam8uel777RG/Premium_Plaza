@@ -1,0 +1,29 @@
+const dictionaries = {
+  es: {
+    nav: { inicio: "Inicio", marcas: "Marcas", servicios: "Servicios", eventos: "Eventos", sostenibilidad: "Sostenibilidad", noticias: "Noticias", planMaestro: "Plan Maestro", mapa: "Mapa" },
+    // days conserva el orden de weeklyHours, de lunes a festivos.
+    header: { today: "HOY", hours: "Horarios del centro comercial", days: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo", "Festivos"], search: "¡Busca tu marca favorita!", openMenu: "Abrir menú", closeMenu: "Cerrar menú" },
+    brands: { title: "Descubre Premium Plaza", kicker: "MARCAS · SABORES · EXPERIENCIAS", sub: "Más de 300 opciones para comprar, disfrutar y vivir la ciudad.", location: "Ver Ubicación", all: "Ver Todas las marcas" },
+    services: { title: "Servicios Premium", kicker: "TODO A LA MANO", sub: "Pensamos en cada detalle para que tu experiencia en Premium Plaza sea fácil, segura y completa." },
+    events: { kicker: "EN EL CORAZÓN DE MEDELLÍN", title: ["Un lugar.", "Todos tus planes."], p1: "Ven por eso que buscas. Quédate por todo lo que encuentras.", p2: "Compras, encuentros y momentos para compartir en Premium Plaza.", cta: "Explora nuestros eventos", view: "Ver Evento", next: "Siguiente evento" },
+    location: { kicker: "NOS VEMOS EN PREMIUM PLAZA", title: ["Tu próximo plan", "empieza aquí."], hours: "HORARIOS", cta: "Cómo llegar" },
+    footer: { explore: "EXPLORA", contact: "CONTÁCTANOS", visit: "VISÍTANOS", tagline: ["Marcas, sabores y experiencias.", "Un lugar para encontrarnos."], pqrsfText: "Radica aquí tus peticiones, quejas, reclamos, sugerencias y felicitaciones.", rights: "© 2026 C.C Premium Plaza P.H · Todos los derechos reservados", privacy: "Política y tratamiento de datos", terms: "Términos y condiciones de sorteos" },
+    popup: { close: "Cerrar" },
+    brandsPage: { promoPreview: "Promoción ilustrativa", promoCarousel: "Promociones de Marcas", promoSlide: "Ver promoción", heroTitle: ["MARCAS", "PREMIUM"], heroSub: "Explora nuestras categorías y encuentra lo que necesitas.", searchPlaceholder: "Busca aquí: Bancolombia...", search: "Buscar", categories: "Categorías", allBrands: "Todas las marcas", showingCategories: "mostrando {shown} de {total} Categorías", tower: "Torre", allTowers: "Todas las torres", floor: "Piso", allFloors: "Todos los pisos", sortBy: "Ordenar por", showing: "mostrando {shown} de {total} marcas", local: "Local", floorWord: "piso", empty: "No encontramos marcas con esos filtros.", schedule: "Horario de atención", opening: "Apertura", closing: "Cierre", locationTitle: "Ubicación", youWillFind: "Lo que encontrarás:", viewOnMap: "Ver en el mapa", back: "Volver a las marcas", close: "Cerrar", prev: "Anterior", next: "Siguiente", page: "Página" },
+    carousel: { prev: "Anterior", next: "Siguiente", goTo: "Ir al banner" },
+  },
+  en: {
+    nav: { inicio: "Home", marcas: "Brands", servicios: "Services", eventos: "Events", sostenibilidad: "Sustainability", noticias: "News", planMaestro: "Master Plan", mapa: "Map" },
+    // days conserva el orden de weeklyHours, de lunes a festivos.
+    header: { today: "TODAY", hours: "Shopping center hours", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Holidays"], search: "Search your favorite brand!", openMenu: "Open menu", closeMenu: "Close menu" },
+    brands: { title: "Discover Premium Plaza", kicker: "BRANDS · FLAVORS · EXPERIENCES", sub: "Over 300 options to shop, enjoy and experience the city.", location: "View Location", all: "View all brands" },
+    services: { title: "Premium Services", kicker: "EVERYTHING AT HAND", sub: "We think of every detail so your Premium Plaza experience is easy, safe and complete." },
+    events: { kicker: "IN THE HEART OF MEDELLÍN", title: ["One place.", "All your plans."], p1: "Come for what you're looking for. Stay for everything you find.", p2: "Shopping, meetups and moments to share at Premium Plaza.", cta: "Explore our events", view: "View Event", next: "Next event" },
+    location: { kicker: "SEE YOU AT PREMIUM PLAZA", title: ["Your next plan", "starts here."], hours: "OPENING HOURS", cta: "Get directions" },
+    footer: { explore: "EXPLORE", contact: "CONTACT US", visit: "VISIT US", tagline: ["Brands, flavors and experiences.", "A place to meet."], pqrsfText: "Submit your requests, complaints, claims, suggestions and compliments here.", rights: "© 2026 C.C Premium Plaza P.H · All rights reserved", privacy: "Privacy and data policy", terms: "Giveaway terms and conditions" },
+    popup: { close: "Close" },
+    brandsPage: { promoPreview: "Illustrative promotion", promoCarousel: "Brand promotions", promoSlide: "View promotion", heroTitle: ["PREMIUM", "BRANDS"], heroSub: "Explore our categories and find what you need.", searchPlaceholder: "Search here: Bancolombia...", search: "Search", categories: "Categories", allBrands: "All brands", showingCategories: "showing {shown} of {total} Categories", tower: "Tower", allTowers: "All towers", floor: "Floor", allFloors: "All floors", sortBy: "Sort by", showing: "showing {shown} of {total} brands", local: "Store", floorWord: "floor", empty: "We couldn't find brands matching those filters.", schedule: "Opening hours", opening: "Opens", closing: "Closes", locationTitle: "Location", youWillFind: "What you'll find:", viewOnMap: "View on map", back: "Back to brands", close: "Close", prev: "Previous", next: "Next", page: "Page" },
+    carousel: { prev: "Previous", next: "Next", goTo: "Go to banner" },
+  },
+};
+export const getDictionary = (locale) => dictionaries[locale] ?? dictionaries.es;
