@@ -1,3 +1,4 @@
+import { getBrandsData } from "@/services/brands";
 import { getDictionary } from "@/locales";
 import { getHomeData } from "@/services/HomeServices";
 import HomeView from "@/features/home/home-view";
@@ -10,6 +11,11 @@ import HomeView from "@/features/home/home-view";
 export default async function Page({ params }) {
   const { locale } = await params;
 
-  const data = await getHomeData();
-  return <HomeView data={data} t={getDictionary(locale)} locale={locale} />;
+  // La ficha usa los datos del directorio. Si ese servicio falla, el Home
+  // sigue mostrando las tarjetas y puede abrir el detalle básico.
+  const [data, directory] = await Promise.all([
+    getHomeData(),
+    getBrandsData().catch(() => null),
+  ]);
+  return <HomeView data={data} brandDetails={directory?.brands ?? []} t={getDictionary(locale)} locale={locale} />;
 }

@@ -10,9 +10,9 @@ const action = "inline-flex min-h-10 items-center gap-2 rounded-md bg-brand-blue
 /**
  * Ficha de la marca seleccionada. La foto ocupa la izquierda en escritorio
  * y se apila en móvil. El mapa recibe el mismo identificador que la tarjeta.
- * @param {{brand: object|null, onClose: () => void, t: object, locale: string}} props Marca activa, cierre, textos e idioma.
+ * @param {{brand: object|null, onClose: () => void, t: object, locale: string, fromHome?: boolean}} props Marca activa, cierre, textos e idioma.
  */
-export default function BrandModal({ brand, onClose, t, locale }) {
+export default function BrandModal({ brand, onClose, t, locale, fromHome = false }) {
   if (!brand) return null;
   const key = encodeURIComponent(brand.slug ?? brand.id);
   const categoryStyle = CATEGORY_STYLES[brand.category] ?? DEFAULT_CATEGORY_STYLE;
@@ -69,7 +69,7 @@ export default function BrandModal({ brand, onClose, t, locale }) {
 
           <div className="mt-auto flex flex-wrap gap-2 pt-6">
             <Link href={localePath(locale, `mapa?marca=${key}`)} className={action}><MapPin size={17} aria-hidden />{t.viewOnMap}</Link>
-            <button type="button" onClick={onClose} className={action}>{t.back}<ArrowLeft size={17} aria-hidden /></button>
+            <button type="button" onClick={onClose} className={action}>{fromHome ? t.backHome : t.back}<ArrowLeft size={17} aria-hidden /></button>
           </div>
         </div>
       </div>

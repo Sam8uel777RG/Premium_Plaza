@@ -89,3 +89,5 @@ La ruta de lectura de `bannerbrands` y `bannerhero` permite que los archivos rec
 El mini banner pasa a la siguiente imagen según `ROTATION_INTERVAL` en `PromoBanner.jsx`, incluso después de elegir una mediante un indicador. Los cambios al código requieren compilar y reiniciar el servicio publicado. Las líneas inferiores muestran todos los banners disponibles y permiten elegir uno. Tras subir una imagen desde **Mini banners de Marcas**, recarga el directorio para verla en el carrusel.
 
 En el directorio, pulsar una tarjeta abre la ficha de la marca. **Ver ubicación** y **Ver en el mapa** llevan a la página de mapa con la marca en la consulta. Allí se muestra el mapa general del centro comercial junto a la torre, el piso y el local de la marca.
+
+Las marcas destacadas abren la misma ficha del directorio sobre el Home. Al cerrarla, se conserva la página y su posición de desplazamiento.

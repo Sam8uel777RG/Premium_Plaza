@@ -16,7 +16,7 @@ import { localePath } from "@/utils/Locale";
  * Si falta la imagen se conserva el área visual, el nombre, la categoría y el acceso al directorio.
  */
 export default function BrandCard({ brand, label, locale, className = "w-[220px] md:w-auto", onSelect, floorLabel = "piso", localLabel }) {
-  // La tarjeta abre el detalle. El enlace visible tiene su propio destino al mapa.
+  // La tarjeta abre el detalle y desde=home indica adónde volver al cerrarlo. El enlace de ubicación abre el mapa.
   const brandKey = encodeURIComponent(brand.slug ?? brand.id);
   const detailAction = "absolute inset-0 z-10 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue";
   const actionStyle = "relative z-20 mt-auto inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-md bg-brand-blue px-1.5 py-1.5 text-sm font-semibold text-white hover:bg-[#003a5a]";
@@ -29,7 +29,7 @@ export default function BrandCard({ brand, label, locale, className = "w-[220px]
       {onSelect ? (
         <button type="button" aria-label={brand.name} aria-haspopup="dialog" className={detailAction} onClick={() => onSelect(brand)} />
       ) : (
-        <Link prefetch={false} href={localePath(locale, `marcas?marca=${brandKey}`)} aria-label={brand.name} className={detailAction} />
+        <Link prefetch={false} href={localePath(locale, `marcas?marca=${brandKey}&desde=home`)} aria-label={brand.name} className={detailAction} />
       )}
       <div className="grid aspect-[1.36/1] place-items-center overflow-hidden bg-[#D9D9D9]">
         {brand.image ? <img src={brand.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : onSelect && <Store size={38} className="text-slate-500" aria-hidden />}

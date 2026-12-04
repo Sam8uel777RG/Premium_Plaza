@@ -14,17 +14,17 @@ const previewBanners = [
 
 /** Compone las secciones del Home con los datos, textos e idioma que recibe de la ruta. */
 /**
- * @param {{data: object, t: object, locale: string}} props Datos de HomeServices, diccionario de interfaz e idioma de los enlaces.
+ * @param {{data: object, brandDetails: object[], t: object, locale: string}} props Datos de HomeServices, diccionario de interfaz e idioma de los enlaces.
  * La vista fija el orden de las secciones. Usa los banners de prueba solo cuando el servicio devuelve una lista vacía.
  */
-export default function HomeView({ data, t, locale }) {
+export default function HomeView({ data, brandDetails, t, locale }) {
   return (
     <>
       <HeroCarousel
         banners={data.banners.length > 0 ? data.banners : previewBanners}
         t={t.carousel}
       />
-      <FeaturedBrands brands={data.featuredBrands} t={t.brands} locale={locale} />
+      <FeaturedBrands brands={data.featuredBrands} brandDetails={brandDetails} t={t.brands} detailCopy={t.brandsPage} locale={locale} />
       <PremiumServices services={data.services} t={t.services} locale={locale} />
       <FeaturedEvents events={data.featuredEvents} t={t.events} locale={locale} />
       <LocationSection location={data.location} t={t.location} />

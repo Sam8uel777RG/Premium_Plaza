@@ -2,10 +2,10 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Pause, Play } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { localePath } from "@/utils/Locale";
 import BrandCard from "./BrandCard";
+import BrandModal from "@/features/brands/components/brand-modal";
 
 // Tiempo entre avances automáticos en milisegundos. Cada avance centra una sola tarjeta.
 const ADVANCE_INTERVAL = 2000;
@@ -86,10 +86,12 @@ function recenterLoop(rail, total) {
 /**
  * @param {object} props
  * @param {Array<object>} props.brands Tarjetas de marcas, en el orden de reproducción.
- * @param {object} props.t Textos de la sección y del botón de pausa o reanudación.
+ * @param {Array<object>} props.brandDetails Fichas completas del directorio.
+ * @param {object} props.detailCopy Etiquetas del modal compartido.
+ * @param {object} props.t Textos de la sección y del enlace al directorio.
  * @param {string} props.locale Idioma de los enlaces de las tarjetas y el directorio.
  */
-export default function FeaturedBrands({ brands, t, locale }) {
+export default function FeaturedBrands({ brands, brandDetails, t, detailCopy, locale }) {
   const total = brands.length;
   const canLoop = total > 1;
   // La serie original queda entre dos copias para enlazar hacia ambos lados.
@@ -98,8 +100,14 @@ export default function FeaturedBrands({ brands, t, locale }) {
   const animation = useRef(null);
   const exitCard = useRef(null);
   const [center, setCenter] = useState(canLoop ? total : 0);
-  const [paused, setPaused] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [activeBrand, setActiveBrand] = useState(null);
+
+  // Los slugs coinciden entre Home y directorio aunque los ID de ejemplo difieran.
+  function openDetail(brand) {
+    const detail = brandDetails.find((item) => brand.slug ? item.slug === brand.slug : item.id === brand.id);
+    setActiveBrand(detail ? { ...brand, ...detail, image: detail.image ?? brand.image } : brand);
+  }
 
   // En móvil, comienza en la marca del medio de la lista original. Las copias
   // de prueba comparten identificador y no cuentan para elegir esa posición.
@@ -130,7 +138,7 @@ export default function FeaturedBrands({ brands, t, locale }) {
   // duración para que el navegador no decida una velocidad distinta para cada paso.
   useEffect(() => {
     const rail = track.current;
-    if (!rail || total < 2 || paused || focused) return;
+    if (!rail || total < 2 || focused || activeBrand) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const duration = Math.min(SLIDE_DURATION, ADVANCE_INTERVAL * 0.75);
 
@@ -171,12 +179,12 @@ export default function FeaturedBrands({ brands, t, locale }) {
       window.clearInterval(interval);
       stopAnimation();
     };
-  }, [total, paused, focused]);
+  }, [total, focused, activeBrand]);
 
   if (!total) return null;
 
   return (
-    <section className="w-full min-w-0 py-10">
+    <section id="marcas-destacadas" className="w-full min-w-0 scroll-mt-28 py-10">
       <div className="mx-auto max-w-[1440px] px-4 md:px-[45px]">
         <SectionTitle title={t.title} kicker={t.kicker} sub={t.sub} />
       </div>
@@ -212,20 +220,14 @@ export default function FeaturedBrands({ brands, t, locale }) {
               <BrandCard
                 brand={brand}
                 label={t.location}
+                onSelect={openDetail}
                 locale={locale}
                 className="w-full transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-card motion-reduce:transition-none"
               />
             </li>
           ))}
         </ul>
-        {/* El botón solo tiene utilidad cuando hay varias tarjetas. Las flechas se omiten y el deslizamiento manual se conserva. */}
-        {total > 1 && (
-          <div className="mt-1 flex justify-center gap-3">
-            <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? t.play : t.pause} className="grid h-11 w-11 place-items-center rounded-full border border-brand-blue text-brand-blue hover:bg-surface">
-              {paused ? <Play size={18} aria-hidden /> : <Pause size={18} aria-hidden />}
-            </button>
-          </div>
-        )}
+
       </div>
       <div className="mt-5 text-center">
         {/* El enlace usa el azul institucional. La ampliación respeta la preferencia de movimiento reducido. */}
@@ -233,6 +235,8 @@ export default function FeaturedBrands({ brands, t, locale }) {
           {t.all}
         </Link>
       </div>
+      {/* El diálogo comparte el Home como fondo y se cierra sin cambiar de ruta. */}
+      <BrandModal brand={activeBrand} onClose={() => setActiveBrand(null)} t={detailCopy} locale={locale} fromHome />
     </section>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { localePath } from "@/utils/Locale";
 import Pagination from "@/components/ui/pagination";
 import BrandsHero from "./components/BrandsHero";
 import CategorySidebar from "./components/CategorySidebar";
@@ -13,7 +15,8 @@ const PAGE_SIZE = 12;
 const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 /** Coordina los filtros, la paginación y el detalle; el Home comparte la tarjeta. */
-export default function BrandsView({ data, t, tBrands, locale, initialQuery = "", initialBrandId = null }) {
+export default function BrandsView({ data, t, tBrands, locale, initialQuery = "", initialBrandId = null, fromHome = false }) {
+  const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
   const [selected, setSelected] = useState([]);
   const [tower, setTower] = useState("");
@@ -47,6 +50,12 @@ export default function BrandsView({ data, t, tBrands, locale, initialQuery = ""
   const totalPages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const current = Math.min(page, totalPages);
   const visible = results.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+
+  // El origen explícito permite volver al Home incluso si el detalle se abrió en otra pestaña.
+  function closeDetail() {
+    setActive(null);
+    if (fromHome) router.replace(`${localePath(locale)}#marcas-destacadas`);
+  }
 
   return (
     <>
@@ -83,7 +92,7 @@ export default function BrandsView({ data, t, tBrands, locale, initialQuery = ""
         </section>
       </div>
 
-      <BrandModal brand={active} onClose={() => setActive(null)} t={t} locale={locale} />
+      <BrandModal brand={active} onClose={closeDetail} t={t} locale={locale} fromHome={fromHome} />
     </>
   );
 }
