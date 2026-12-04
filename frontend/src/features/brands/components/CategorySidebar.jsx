@@ -35,7 +35,7 @@ export default function CategorySidebar({ categories, total, selected, onToggle,
       </button>
       {/* Conserva el contenido montado para compartir la transición reversible
           de los filtros. Mientras está cerrado, inert desactiva sus controles. */}
-      <div id={panelId} inert={!expanded} className="brand-filter-panel category-filter-panel">
+      <div id={panelId} inert={!expanded} className="brand-filter-panel">
         <div className="min-h-0 overflow-hidden">
           {/* El hover da respuesta visual solo cuando hay categorías seleccionadas. */}
           <button type="button" aria-pressed={selected.length === 0} onClick={onClear}

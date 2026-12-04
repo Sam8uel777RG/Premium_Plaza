@@ -20,12 +20,12 @@ function matchesPassword(value, expected) {
  * para comprobar que se puede decodificar y publicar solo datos de imagen.
  * @param {object} previousState Estado anterior del formulario, enviado por React.
  * @param {FormData} form Campos de la carga.
- * @returns {Promise<{message: string, url?: string}>} Resultado para mostrar en el panel.
+ * @returns {Promise<{message: string, url?: string, accessDenied?: boolean}>} Resultado para mostrar en el panel.
  */
 export async function uploadImage(previousState, form) {
   const password = process.env.IMAGE_ADMIN_PASSWORD;
-  if (!password) return { message: "La carga de imágenes todavía no está habilitada." };
-  if (!matchesPassword(form.get("password"), password)) return { message: "Clave incorrecta." };
+  if (!password) return { message: "La carga de imágenes todavía no está habilitada.", accessDenied: true };
+  if (!matchesPassword(form.get("password"), password)) return { message: "Clave incorrecta.", accessDenied: true };
 
   const category = form.get("category");
   const file = form.get("image");

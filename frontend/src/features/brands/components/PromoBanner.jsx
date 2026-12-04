@@ -30,7 +30,7 @@ export default function PromoBanner({ promos, t }) {
   const currentIndex = active % promos.length;
 
   return (
-    <section aria-label={t.promoCarousel} className="mt-5">
+    <section aria-label={t.promoCarousel} className="relative mt-5">
       <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-brand-purple">
         {promos.map((promo, index) => (
           <figure key={promo.id} aria-hidden={currentIndex !== index}
@@ -40,10 +40,11 @@ export default function PromoBanner({ promos, t }) {
           </figure>
         ))}
       </div>
-      <div className="mt-1 flex flex-wrap justify-center gap-1">
+      {/* Los indicadores quedan fuera del alto que limita el borde inferior de la imagen. */}
+      <div className="absolute inset-x-0 top-full mt-1 flex justify-center-safe gap-1 overflow-x-auto">
         {promos.map((promo, index) => (
           <button key={promo.id} type="button" aria-label={`${t.promoSlide} ${index + 1}`} aria-pressed={currentIndex === index}
-            onClick={() => setActive(index)} className="grid min-h-11 min-w-11 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-brand-blue">
+            onClick={() => setActive(index)} className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-brand-blue">
             <span aria-hidden="true" className={`h-[7px] rounded-full motion-safe:transition-all ${currentIndex === index ? "w-10 bg-brand-purple" : "w-5 bg-[#C4C4C4]"}`} />
           </button>
         ))}

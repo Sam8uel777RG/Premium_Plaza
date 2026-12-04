@@ -4,11 +4,10 @@ import { useRouter } from "next/navigation";
 import { localePath } from "@/utils/Locale";
 import Pagination from "@/components/ui/pagination";
 import BrandsHero from "./components/BrandsHero";
-import CategorySidebar from "./components/CategorySidebar";
+import BrandsSidebar from "./components/brands-sidebar";
 import BrandFilters from "./components/brand-filters";
 import BrandCard from "@/features/home/components/BrandCard";
 import BrandModal from "./components/brand-modal";
-import PromoBanner from "./components/PromoBanner";
 
 // La cuadrícula de resultados muestra hasta doce marcas por página.
 const PAGE_SIZE = 12;
@@ -62,13 +61,10 @@ export default function BrandsView({ data, t, tBrands, locale, initialQuery = ""
       <BrandsHero image={data.hero.image} query={query} onQuery={reset(setQuery)} t={t} />
 
       <div id="resultados" className="mx-auto grid max-w-[1440px] scroll-mt-28 gap-6 px-4 py-10 lg:grid-cols-[clamp(185px,20vw,260px)_minmax(0,1fr)] lg:px-8">
-        <aside>
-          <CategorySidebar categories={categories} total={base.length} selected={selected}
-            onToggle={toggleCategory} onClear={() => { setSelected([]); setPage(1); }} t={t} />
-          <div className="hidden lg:block"><PromoBanner promos={data.promos} t={t} /></div>
-        </aside>
+        <BrandsSidebar categories={categories} total={base.length} selected={selected} promos={data.promos}
+          onToggle={toggleCategory} onClear={() => { setSelected([]); setPage(1); }} t={t} />
 
-        <section aria-label={t.allBrands} className="min-w-0">
+        <section aria-label={t.allBrands} className="min-w-0 lg:col-start-2 lg:row-start-1">
           <BrandFilters towers={towers} floors={floors} tower={tower} floor={floor} sort={sort}
             onTower={reset(setTower)} onFloor={reset(setFloor)} onSort={reset(setSort)} t={t} />
 
@@ -83,13 +79,15 @@ export default function BrandsView({ data, t, tBrands, locale, initialQuery = ""
             <p className="mt-16 text-center text-lg text-muted">{t.empty}</p>
           )}
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-muted md:text-base">
-              {t.showing.replace("{shown}", visible.length).replace("{total}", results.length)}
-            </p>
-            <Pagination page={current} totalPages={totalPages} onChange={(p) => { setPage(p); document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" }); }} t={t} />
-          </div>
         </section>
+
+        {/* La página de resultados termina con las tarjetas. El paginador queda fuera del límite del lateral. */}
+        <div className="flex flex-wrap items-center justify-between gap-3 lg:col-start-2 lg:row-start-2 lg:min-h-12">
+          <p className="text-sm text-muted md:text-base">
+            {t.showing.replace("{shown}", visible.length).replace("{total}", results.length)}
+          </p>
+          <Pagination page={current} totalPages={totalPages} onChange={(p) => { setPage(p); document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" }); }} t={t} />
+        </div>
       </div>
 
       <BrandModal brand={active} onClose={closeDetail} t={t} locale={locale} fromHome={fromHome} />

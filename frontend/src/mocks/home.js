@@ -14,25 +14,25 @@ const mallHours = "10:00 a.m. - 9:00 p.m.";
 export const homeMock = {
   // Rutas de los recursos que se exportarán a public/images/banners.
   banners: [
-    { id: 1, image: "/images/banners/banner-1.jpg", alt: "Un plan que suma puntos. Es un plan que se vuelve premium." },
-    { id: 2, image: "/images/banners/banner-2.jpg", alt: "Promociones Premium Plaza" },
-    { id: 3, image: "/images/banners/banner-3.jpg", alt: "Eventos Premium Plaza" },
-    { id: 4, image: "/images/banners/banner-4.jpg", alt: "Marcas Premium Plaza" },
+    { id: "navidad", image: "/frontend/public/images/banners/banner_navidad.jpg", alt: "Navidad en Premium Plaza" },
+    { id: "musical", image: "/images/banners/Banner_musical.jpg", alt: "Musical en Premium Plaza" },
+    { id: "lluvia", image: "/images/banners/Banner_lluvia.jpg", alt: "Banner de lluvia de Premium Plaza" },
   ],
   // DUPLICACIÓN TEMPORAL: cambia esta línea a featuredBrands cuando amplíes el listado local.
   featuredBrands: [...featuredBrands, ...featuredBrands],
   // Las imágenes conceptuales se pueden cambiar por fotos oficiales en public/images/services.
   services: [
-    { id: 1, title: "APH – Atención Prehospitalaria", image: "/images/services/aph-concept.webp", description: "Contamos con atención prehospitalaria para brindarte asistencia inicial ante situaciones de emergencia durante tu visita." },
-    { id: 2, title: "Sillas de ruedas", image: "/images/services/wheelchairs-concept.webp", description: "Facilitamos la movilidad de nuestros visitantes para brindar una experiencia cómoda, accesible e inclusiva." },
-    { id: 3, title: "MODO – Auditorio", image: "/images/services/auditorium-concept.webp", description: "Un espacio diseñado para encuentros, capacitaciones y eventos que conectan personas, ideas y experiencias." },
-    { id: 4, title: "NIDO – Sala de lactancia", image: "/images/services/lactation-concept.webp", description: "Un espacio cómodo, tranquilo y privado, pensado para el bienestar de las madres y sus bebés." },
+    { id: 1, title: "APH – Atención Prehospitalaria", image: "frontend/public/images/services/APH.jpg", description: "Contamos con atención prehospitalaria para brindarte asistencia inicial ante situaciones de emergencia durante tu visita." },
+    { id: 2, title: "Sillas de ruedas", image: "frontend/public/images/services/silla_ruedas.jpg", description: "Facilitamos la movilidad de nuestros visitantes para brindar una experiencia cómoda, accesible e inclusiva." },
+    { id: 3, title: "MODO – Auditorio", image: "frontend/public/images/services/Modo.jpg", description: "Un espacio diseñado para encuentros, capacitaciones y eventos que conectan personas, ideas y experiencias." },
+    { id: 4, title: "NIDO – Sala de lactancia", image: "frontend/public/images/services/Nido.jpg", description: "Un espacio cómodo, tranquilo y privado, pensado para el bienestar de las madres y sus bebés." },
   ],
   // Los eventos contienen una fecha de presentación y un ID de detalle. El primero usa el formato destacado.
+  // Se aceptan URL públicas y rutas de archivo dentro de public.
   featuredEvents: [
-    { id: 1, title: "Promos navideñas", description: "promociones navideñas por montones.", day: 20, month: "DIC", image: "/images/events/promos-navidenas.jpg" },
-    { id: 2, title: "Promos navideñas", description: "promociones navideñas por montones.", day: 20, month: "DIC", image: "/images/events/promos-navidenas.jpg" },
-    { id: 3, title: "Promos navideñas", description: "promociones navideñas por montones.", day: 20, month: "DIC", image: "/images/events/promos-navidenas.jpg" },
+    { id: 1, title: "Promos navideñas", description: "promociones navideñas por montones.", day: 20, month: "DIC", image: "/images/events/compra-registra-y-gana-concept.webp" },
+    { id: 2, title: "Promos navideñas", description: "promociones navideñas por montones.", day: 20, month: "DIC", image: "/images/events/dia-de-la-diversion-concept.webp" },
+    { id: 3, title: "Promos navideñas", description: "promociones navideñas por montones.", day: 20, month: "DIC", image: "/images/events/rock-fest-concept.webp" },
   ],
   // Datos que comparten la sección de ubicación y el horario del encabezado.
   location: {
@@ -51,5 +51,5 @@ export const homeMock = {
     visit: ["Cra. 43A # 30-25", "Av. El Poblado con Calle 30", "Medellín, Antioquia"],
   },
   // El ID identifica la promoción en sessionStorage.
-  popup: { id: "dia-de-la-diversion", image: "/images/banners/popup-dia-diversion.jpg", alt: "Gran jornada del Día de la Diversión en Premium Plaza" },
+  popup: { id: "navidad", image: "/images/banners/PopUpNavidadoff.jpg", alt: "Promoción de Navidad en Premium Plaza" },
 };

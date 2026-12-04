@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { brandsMock } from "@/mocks/brandsMocks";
-import { availableImage } from "./HomeServices";
+import { availableImage } from "./public-images";
 import { request } from "./api";
 
 /**
@@ -21,7 +21,7 @@ async function readMiniBanners(promos) {
 
   return names.map((name) => {
     const image = `/images/bannerbrands/${name}`;
-    const info = promos.find((promo) => promo.image === image);
+    const info = promos.find((promo) => availableImage(promo.image) === image);
     return { id: name, image, alt: info?.alt ?? "", preview: name === "bannerbrand.webp" };
   });
 }
